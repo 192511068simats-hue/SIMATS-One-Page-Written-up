@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  --animate-fade-in: fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --bg-color: #F8FAFC;
+  --text-color: #1E293B;
+  --text-secondary: #64748B;
+  
+  --border-color: #E2E8F0;
+  --primary-accent: #5B5FEF;
+  --secondary-accent: #8B5CF6;
+  --success-color: #10B981;
+  --accent-cyan: #06B6D4;
+  
+  --shadow-premium: 0 4px 30px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.dark {
+  --bg-color: #080C14;
+  --text-color: #F8FAFC;
+  --text-secondary: #94A3B8;
+  
+  --border-color: #1E293B;
+  --primary-accent: #6C70FF;
+  --secondary-accent: #A78BFA;
+  --success-color: #34D399;
+  --accent-cyan: #22D3EE;
+  
+  --shadow-premium: 0 10px 40px rgba(0, 0, 0, 0.2), 0 1px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Thin Scrollbar */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+
+.dark .thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+/* Refined SaaS Section Cards (Padding: 28px, Radius: 18px) */
+.saas-card {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow-premium);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dark .saas-card {
+  background-color: #111827;
+}
+
+/* Premium Outline Inputs - Height 48px */
+.saas-input-field {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-color);
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .saas-input-field {
+  background-color: #1F2937;
+}
+
+.saas-input-field:focus {
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 4px rgba(91, 95, 239, 0.1);
+}
+
+/* Textarea Auto-Growing with Focus Glow */
+.saas-textarea-field {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-color);
+  outline: none;
+  resize: none;
+  min-height: 80px;
+  max-height: 220px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .saas-textarea-field {
+  background-color: #1F2937;
+}
+
+.saas-textarea-field:focus {
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 4px rgba(91, 95, 239, 0.1);
+}
+
+/* Primary Button - Height 52px, Radius 14px, Gradient Glow */
+.btn-saas-primary, .btn-saas-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 12px 28px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  box-shadow: 0 4px 14px 0 rgba(91, 95, 239, 0.2);
+}
+
+.btn-saas-primary:hover:not(:disabled), .btn-saas-premium:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 20px 0 rgba(91, 95, 239, 0.25);
+}
+
+.btn-saas-primary:active:not(:disabled), .btn-saas-premium:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-saas-primary:disabled, .btn-saas-premium:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secondary Button - Height 48px */
+.btn-saas-secondary, .btn-saas-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-saas-secondary:hover:not(:disabled), .btn-saas-outline:hover:not(:disabled) {
+  background-color: rgba(91, 95, 239, 0.05);
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+}
+
+.dark .btn-saas-secondary:hover:not(:disabled), .dark .btn-saas-outline:hover:not(:disabled) {
+  background-color: rgba(108, 112, 255, 0.08);
+  color: var(--primary-accent);
+}
+
+/* floating document viewer style */
+.floating-paper {
+  box-shadow: 0 10px 30px -10px rgba(17, 24, 39, 0.08), 0 1px 3px rgba(17, 24, 39, 0.03);
+  border: 1px solid var(--border-color);
+  background-color: white;
+}
+
+.dark .floating-paper {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  border: 1px solid #1E293B;
+}
+
+/* Form Grid System */
+.saas-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .saas-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

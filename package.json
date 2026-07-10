@@ -1,0 +1,11 @@
+{
+  "name": "simats-capstone-generator-root",
+  "version": "1.0.0",
+  "description": "Root package to run SIMATS Capstone Generator frontend and backend concurrently",
+  "scripts": {
+    "dev": "node start.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
